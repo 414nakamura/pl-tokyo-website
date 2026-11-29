@@ -26,22 +26,46 @@
   --radius-card: 14px;
 }
 
-/* Black Friday campaign: dark surfaces, warm orange actions, readable light text. */
+/* Black Friday: orange sampled from the supplied Amazon screenshot in sRGB. */
 html[data-theme="black-friday"] {
-  color-scheme: dark;
-  --color-paper: #121416;
-  --color-paper-warm: #191c22;
-  --color-paper-tint: #1d2026;
-  --color-card: #22262c;
-  --color-ink: #f8f8f7;
-  --color-ink-soft: #e0e1e4;
-  --color-muted: #babdc4;
-  --color-line: #454950;
-  --color-accent: #ffb347;
-  --color-accent-soft: #35291c;
-  --color-cta: #ffad33;
-  --color-cta-strong: #ffc266;
-  --color-cta-ink: #17191d;
+  color-scheme: light;
+  --color-paper: #ffffff;
+  --color-paper-warm: #fff3eb;
+  --color-paper-tint: #fff8f3;
+  --color-card: #ffffff;
+  --color-ink: #17191d;
+  --color-ink-soft: #343434;
+  --color-muted: #626262;
+  --color-line: #dedede;
+  --color-accent: #a83600;
+  --color-accent-soft: #fff0e5;
+  --color-cta: #ff6101;
+  --color-cta-strong: #ed5600;
+  --color-cta-ink: #241000;
+  --color-campaign: #ff6101;
+  --color-hero-ink: #351400;
+}
+
+html[data-theme="black-friday"] .campaign-hero {
+  background: var(--color-campaign);
+}
+html[data-theme="black-friday"] .campaign-hero > img {
+  opacity: 0;
+}
+html[data-theme="black-friday"] .campaign-hero h1 {
+  color: var(--color-card);
+}
+html[data-theme="black-friday"] .hero-kicker,
+html[data-theme="black-friday"] .hero-description,
+html[data-theme="black-friday"] .hero-disclosure {
+  color: var(--color-hero-ink);
+}
+html[data-theme="black-friday"] .hero-primary {
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+html[data-theme="black-friday"] .hero-primary:hover {
+  background: var(--color-paper-warm);
 }
 
 :root {
