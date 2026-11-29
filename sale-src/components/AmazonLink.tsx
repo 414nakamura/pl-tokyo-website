@@ -56,10 +56,10 @@ export function AmazonLink({
       target={newTab ? "_blank" : undefined}
       data-track="amazon_click"
       data-track-params={JSON.stringify(params)}
-      className={`${shape} items-center gap-1.5 rounded-full bg-cta font-bold text-cta-ink transition active:scale-[0.97] active:bg-cta-strong`}
+      className={`${shape} max-w-full items-center justify-center gap-1.5 py-2 text-center leading-relaxed rounded-full bg-cta font-bold text-cta-ink transition active:scale-[0.97] active:bg-cta-strong`}
     >
-      {label}
-      <Icon name="external" className="h-3.5 w-3.5 opacity-70" strokeWidth={2.2} />
+      <span className="min-w-0">{label}</span>
+      <Icon name="external" className="h-3.5 w-3.5 shrink-0 opacity-70" strokeWidth={2.2} />
       {newTab ? <span className="sr-only">（Amazonのページを新しいタブで開きます）</span> : null}
     </a>
   );
