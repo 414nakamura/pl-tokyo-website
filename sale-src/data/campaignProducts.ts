@@ -78,6 +78,67 @@ export const campaignProducts: CampaignProduct[] = [
     campaignComment: "防災の見直しに",
   },
 
+  /* ===== 2026 ブラックフライデー：注目は既存の生活シーンを維持 ===== */
+  {
+    campaignId: "black_friday_2026",
+    productId: "sample_001",
+    priority: 100,
+    featured: true,
+    section: "today",
+    campaignComment: "今回のセールで注目",
+  },
+  {
+    campaignId: "black_friday_2026",
+    productId: "sample_011",
+    priority: 98,
+    featured: true,
+    section: "today",
+    campaignComment: "まとめ買い向き",
+  },
+  {
+    campaignId: "black_friday_2026",
+    productId: "sample_021",
+    priority: 96,
+    featured: true,
+    section: "today",
+    campaignComment: "子育て家庭向け",
+  },
+  {
+    campaignId: "black_friday_2026",
+    productId: "sample_061",
+    priority: 94,
+    featured: true,
+    section: "today",
+    campaignComment: "ペットのいる家庭に",
+  },
+  {
+    campaignId: "black_friday_2026",
+    productId: "sample_081",
+    priority: 92,
+    featured: true,
+    section: "today",
+    campaignComment: "充電まわりの見直しに",
+  },
+  {
+    campaignId: "black_friday_2026",
+    productId: "sample_041",
+    priority: 90,
+    featured: true,
+    section: "today",
+    campaignComment: "セール時に見たい家電",
+    recommendationReasonOverride:
+      "前から気になっていた人は、セール中に機能と価格を比較しておく価値がある家電。毎日の掃除の手間を減らしたい家庭向けです。",
+  },
+  {
+    campaignId: "black_friday_2026",
+    productId: "sample_091",
+    priority: 88,
+    featured: true,
+    section: "today",
+    campaignComment: "防災の見直しに",
+  },
+
+
   /* ===== 通常期間（saleConfig.active=false のとき） ===== */
   { campaignId: "evergreen", productId: "sample_001", priority: 100, featured: true, section: "today" },
   { campaignId: "evergreen", productId: "sample_011", priority: 95, featured: true, section: "today" },

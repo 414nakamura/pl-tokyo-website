@@ -10,7 +10,7 @@ export function AboutLinks() {
           Amazonへのリンクについて
         </h2>
         <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-ink-soft">
-          <li>・「Amazonで確認する」を押した時だけ、Amazonの商品ページ{siteConfig.amazonOpensInNewTab ? "が新しいタブで開きます" : "へ移動します"}。</li>
+          <li>・{siteConfig.amazonLinkDescription}{siteConfig.amazonOpensInNewTab ? "新しいタブで開きます。" : ""}</li>
           <li>・価格・在庫・セール対象かどうかは変わることがあるため、当サイトでは価格を断定せず、Amazonでの確認をおすすめしています。</li>
           <li>・商品リンクにはアフィリエイトを含みます。紹介料はサイト運営に使われ、購入価格が上がることはありません。</li>
         </ul>

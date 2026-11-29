@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductGrid } from "@/components/ProductGrid";
 import { CategoryAmazonLink } from "@/components/CategoryAmazonLink";
+import { CampaignCallout } from "@/components/CampaignCallout";
 import { getCategories, getCategory, getCategoryOutbound, getCategoryProducts, toCardData } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
@@ -104,6 +105,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
           </div>
         </header>
 
+        <CampaignCallout />
         <div className="mt-6">
           <ProductGrid products={items.map(toCardData)} section={`category_page_${category.id}`} initialCount={6} variant="row" priorityImages={2} />
         </div>

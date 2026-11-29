@@ -42,6 +42,7 @@ export function getHeroCopy(mode: SiteMode = getSiteMode()): HeroVariant & { var
 
 /** セール期間の表示用文字列（例：10月17日〜10月20日） */
 export function getSalePeriodLabel(): string | null {
+  if (saleConfig.deadlineLabel) return saleConfig.deadlineLabel;
   const fmt = (ymd: string) => {
     const d = jstDate(ymd);
     return d ? `${Number(ymd.slice(5, 7))}月${Number(ymd.slice(8, 10))}日` : null;

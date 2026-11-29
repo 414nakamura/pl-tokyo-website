@@ -1,5 +1,6 @@
 import { experiments } from "@/config/saleConfig";
 import { siteConfig } from "@/config/site";
+import { getSiteMode } from "@/lib/site";
 import { Icon } from "@/components/Icon";
 import type { ResolvedProduct } from "@/types";
 
@@ -14,7 +15,7 @@ export function AmazonLink({
   section,
   position,
   variant = "pill",
-  label = experiments.amazonCtaLabel,
+  label = getSiteMode() === "sale" ? experiments.amazonSaleCtaLabel : experiments.amazonCtaLabel,
 }: {
   product: ResolvedProduct;
   section: string;

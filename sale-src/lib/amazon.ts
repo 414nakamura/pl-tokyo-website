@@ -1,4 +1,6 @@
 import { siteConfig } from "@/config/site";
+import { saleConfig } from "@/config/saleConfig";
+import { getSiteMode } from "@/lib/site";
 
 /**
  * Amazonリンクの組み立て（コンポーネントにAmazonのURLを直接書かず、必ずここを通す）
@@ -23,6 +25,14 @@ export function buildAmazonUrl(rawUrl: string | undefined | null): string | null
 
   const tag = siteConfig.amazonAssociateTag;
   const isShortLink = url.hostname === "amzn.asia" || url.hostname === "amzn.to";
+  // 公式会場で確認した検索index。検索語を維持し、開催中だけセール内検索にする。
+  if (!isShortLink && /^\/s\/?$/.test(url.pathname)) {
+    if (getSiteMode() === "sale" && saleConfig.amazonSearchIndex) {
+      url.searchParams.set("i", saleConfig.amazonSearchIndex);
+    } else if (["pbdd", saleConfig.amazonSearchIndex].includes(url.searchParams.get("i") ?? "")) {
+      url.searchParams.delete("i");
+    }
+  }
   // 短縮リンクは作成時点でタグが含まれているため、そのまま使う
   if (tag && !isShortLink && !url.searchParams.has("tag")) {
     url.searchParams.set("tag", tag);

@@ -2,6 +2,7 @@ import { ProductGrid } from "@/components/ProductGrid";
 import { SectionHeading } from "@/components/SectionHeading";
 import { formatJstDateTime } from "@/lib/format";
 import { toCardData } from "@/lib/products";
+import { saleConfig } from "@/config/saleConfig";
 import type { ResolvedProduct, SiteMode } from "@/types";
 
 /** 今日の注目（FV直下。同じ幅のカードを番号つきの横1列で表示） */
@@ -20,9 +21,9 @@ export function FeaturedProducts({
     <section id="today" aria-labelledby="today-title" className="mx-auto max-w-5xl scroll-mt-14 border-t border-line px-4 pb-12 pt-8">
       <SectionHeading
         id="today-title"
-        kicker={mode === "sale" ? "セール中に見ておきたい" : "いま見ておきたい"}
+        kicker={mode === "sale" ? saleConfig.featuredKicker : "いま見ておきたい"}
         title="今日の注目"
-        meta={updated ? `${updated} 更新` : undefined}
+        meta={mode === "sale" ? saleConfig.deadlineLabel : updated ? `${updated} 更新` : undefined}
         size="lg"
       />
       <ProductGrid

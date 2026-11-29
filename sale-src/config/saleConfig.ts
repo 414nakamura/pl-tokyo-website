@@ -10,19 +10,26 @@ import type { HeroVariant } from "@/types";
  * ========================================================= */
 export const saleConfig = {
   /** 正式なセール名（Heroのピル・title に使用） */
-  saleName: "Amazonセール",
+  saleName: "Amazonブラックフライデー",
   /** 短い名前 */
-  saleShortName: "Amazonセール",
+  saleShortName: "Amazonブラックフライデー",
   /** 開始日・終了日（例 "2026-10-17"） */
-  startDate: "",
-  endDate: "",
+  startDate: "2026-11-30",
+  endDate: "2026-12-07",
+  /** Amazon公式の開催期間：https://press.aboutamazon.com/jp/2026/11/black-friday-2026 */
+  deadlineLabel: "12/7(月) 23:59まで",
+  amazonSearchIndex: "black-friday",
+  amazonCTA: "Amazonブラックフライデーを見る",
+  campaignHeading: "Amazonブラックフライデーで、買い忘れをチェック",
+  campaignNote: "気になったものは、Amazonでセール対象・価格・在庫をご確認ください。",
+  featuredKicker: "Amazonブラックフライデーで確認したい",
   /** Heroコピー */
   heroTitle: "買いたかったもの、忘れてない？",
-  heroSubtitle: "Amazonセールで、今チェックしておきたいものをまとめました。",
+  heroSubtitle: "日用品・食品・家電など、買う予定だったものをまとめてチェック。気になるものはAmazonブラックフライデーで確認できます。",
   /** FVのボタン文言（サイト内の商品へスクロールします。Amazonには飛びません） */
   mainCTA: "今チェックしたいものを見る",
   /** キャンペーンID（campaignProducts.ts と計測の campaign_id に使用） */
-  campaignId: "amazon_sale_2026_10",
+  campaignId: "black_friday_2026",
   /** セール中なら true。false で通常モード */
   active: true,
   /** 将来のテーマ切替用（現在は "default" のみ） */
@@ -34,8 +41,8 @@ export const saleConfig = {
    * FVの写真を押したときのAmazonリンク（空欄なら写真はリンクにしない）
    * 写真の下に「Amazonで◯◯を見る」と表示し、押すとAmazonへ移動することが分かるようにしている
    */
-  heroImageLink: "https://www.amazon.co.jp/primeappreciation?ref_=nav_cs_td_pbdd_dt_cr",
-  heroImageLinkLabel: "Amazonのセール会場を見る",
+  heroImageLink: "https://www.amazon.co.jp/blackfriday",
+  heroImageLinkLabel: "Amazonブラックフライデー会場を見る",
   /**
    * セール用の写真（横長・文字なし）。設定してファイルがあればHero写真として使用。コピーとボタンはHTMLで表示
    * スマホ用の軽い版（同名 + "-800"）も npm run images で自動作成される
@@ -44,14 +51,14 @@ export const saleConfig = {
   heroBanner: {
     image: "/images/hero/hero-shopping-v2.webp",
     alt: "自然光の入る部屋に置いた、日用品と食品のストック",
-    // プライム感謝祭のセールトップ（tag は自動付与）。セール終了後は次のセールのURLに差し替え
-    link: "https://www.amazon.co.jp/primeappreciation?ref_=nav_cs_td_pbdd_dt_cr",
+    // 公式ブラックフライデー会場。tagはbuildAmazonUrlで付与。終了後は通常モードへ再ビルド。
+    link: "https://www.amazon.co.jp/blackfriday",
   },
   /** SNS共有画像（public/og/ に置いたファイル名）。セールごとに差し替え可 */
   ogImage: "/og/shopping-guide-v2.png",
   /** ページの説明文（検索結果・SNS共有に表示） */
   metaDescription:
-    "日用品・食品・ベビー用品・家電など、Amazonセールで今チェックしておきたいものを生活シーン別にまとめた買い物ガイドです。",
+    "Amazonブラックフライデーは12/7(月) 23:59まで。日用品・食品・ベビー用品・家電などの買い忘れを生活シーン別にチェック。Amazonのセール会場・セール検索へご案内します。",
 };
 
 /* =========================================================
@@ -104,6 +111,7 @@ export const experiments = {
   heroVariant: null as string | null,
   /** 商品カードのボタン文言（"Amazonで確認する" / "価格・詳細を見る"） */
   amazonCtaLabel: "Amazonで確認する",
+  amazonSaleCtaLabel: "Amazonでセール対象を確認",
   /** 「今日の注目」の並び順：priority（優先度順） / updated（更新が新しい順） */
   todayOrder: "priority" as "priority" | "updated",
   /** 「今日の注目」の表示件数（4〜8推奨） */

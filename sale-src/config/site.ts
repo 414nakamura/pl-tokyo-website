@@ -34,14 +34,15 @@ export const siteConfig = {
       id: "sale-top",
       label: "その他",
       fullLabel: "その他",
-      note: "Amazonセールトップ",
+      note: "Amazonブラックフライデー会場",
       icon: "sparkle",
-      url: "https://www.amazon.co.jp/primeappreciation?ref_=nav_cs_td_pbdd_dt_cr",
+      url: "https://www.amazon.co.jp/blackfriday",
       saleOnly: true,
     },
   ],
   /** Amazonリンクを新しいタブで開くか（開く場合はボタンにその旨を表示） */
   amazonOpensInNewTab: true,
+  amazonLinkDescription: "商品やカテゴリのリンクを押した時だけ、Amazonの検索結果・商品ページへ移動します。",
   /** Amazonアソシエイト トラッキングID（環境変数で設定） */
   amazonAssociateTag: process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG || "kaiwasure-check-22",
 };

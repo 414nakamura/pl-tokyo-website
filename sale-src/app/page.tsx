@@ -1,4 +1,5 @@
 import { AboutLinks } from "@/components/AboutLinks";
+import { CampaignCallout } from "@/components/CampaignCallout";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { FeaturedProducts } from "@/components/FeaturedProducts";
 import { Hero } from "@/components/Hero";
@@ -74,6 +75,7 @@ export default function Home() {
         </section>
       ) : null}
 
+      <CampaignCallout />
       <AboutLinks />
     </>
   );
