@@ -26,7 +26,7 @@
   --radius-card: 14px;
 }
 
-/* Black Friday: orange sampled from the supplied Amazon screenshot in sRGB. */
+/* Black Friday: campaign orange specified by the site owner. */
 html[data-theme="black-friday"] {
   color-scheme: light;
   --color-paper: #ffffff;
@@ -39,10 +39,10 @@ html[data-theme="black-friday"] {
   --color-line: #dedede;
   --color-accent: #a83600;
   --color-accent-soft: #fff0e5;
-  --color-cta: #ff6101;
+  --color-cta: #F95C00;
   --color-cta-strong: #ed5600;
   --color-cta-ink: #241000;
-  --color-campaign: #ff6101;
+  --color-campaign: #F95C00;
   --color-hero-ink: #351400;
 }
 

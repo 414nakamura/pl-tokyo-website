@@ -111,7 +111,7 @@ export const experiments = {
   heroVariant: null as string | null,
   /** 商品カードのボタン文言（"Amazonで確認する" / "価格・詳細を見る"） */
   amazonCtaLabel: "Amazonで確認する",
-  amazonSaleCtaLabel: "Amazonブラックフライデーで対象商品を確認",
+  amazonSaleCtaLabel: "Amazonブラックフライデーで\n対象商品を確認",
   /** 「今日の注目」の並び順：priority（優先度順） / updated（更新が新しい順） */
   todayOrder: "priority" as "priority" | "updated",
   /** 「今日の注目」の表示件数（4〜8推奨） */

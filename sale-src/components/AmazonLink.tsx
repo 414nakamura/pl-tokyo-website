@@ -37,6 +37,7 @@ export function AmazonLink({
   }
 
   const newTab = siteConfig.amazonOpensInNewTab;
+  const labelLines = label.split("\n");
   const params = {
     product_id: product.id,
     product_name: product.name.slice(0, 80),
@@ -58,8 +59,8 @@ export function AmazonLink({
       data-track-params={JSON.stringify(params)}
       className={`${shape} max-w-full items-center justify-center gap-1.5 py-2 text-center leading-relaxed rounded-full bg-cta font-bold text-cta-ink transition active:scale-[0.97] active:bg-cta-strong`}
     >
-      <span className="min-w-0">{label}</span>
-      <Icon name="external" className="h-3.5 w-3.5 shrink-0 opacity-70" strokeWidth={2.2} />
+      <span className="min-w-0">{labelLines.map((line, i) => <span key={i} className="block whitespace-nowrap">{line}</span>)}</span>
+      {labelLines.length === 1 ? <Icon name="external" className="h-3.5 w-3.5 shrink-0 opacity-70" strokeWidth={2.2} /> : null}
       {newTab ? <span className="sr-only">（Amazonのページを新しいタブで開きます）</span> : null}
     </a>
   );
