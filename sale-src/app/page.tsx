@@ -1,3 +1,5 @@
+import { BlackFridayDirectory } from "@/components/BlackFridayDirectory";
+import { blackFridayLayout } from "@/config/blackFriday";
 import { AboutLinks } from "@/components/AboutLinks";
 import { CampaignCallout } from "@/components/CampaignCallout";
 import { CategoryGrid } from "@/components/CategoryGrid";
@@ -38,6 +40,10 @@ export default function Home() {
   const newItems = getNewProducts(4);
   const shown = new Set(today.map((p) => p.id)); // 重複を減らすための表示済みID
 
+  const sections = mode === "sale"
+    ? blackFridayLayout.sceneOrder.flatMap(id => getSections().filter(section => section.id === id))
+    : getSections();
+
   return (
     <>
       <JsonLd
@@ -59,10 +65,11 @@ export default function Home() {
         bannerAlt={saleConfig.heroBanner?.alt}
         genreItems={getGenreNavItems()}
       />
+      {mode === "sale" ? <BlackFridayDirectory categories={categories} /> : null}
       <FeaturedProducts products={today} latestUpdatedAt={getLatestUpdatedAt()} mode={mode} />
-      <CategoryGrid categories={categories} />
+      {mode !== "sale" ? <CategoryGrid categories={categories} /> : null}
 
-      {getSections().map((section) => (
+      {sections.map((section) => (
         <ProductSection key={section.id} section={section} products={getSceneProducts(section, shown)} />
       ))}
 

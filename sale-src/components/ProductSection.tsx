@@ -1,3 +1,8 @@
+import { blackFridayLayout } from "@/config/blackFriday";
+import { getCategories, getCategoryOutbound } from "@/lib/products";
+import { getSiteMode } from "@/lib/site";
+import { Icon } from "@/components/Icon";
+import { siteConfig } from "@/config/site";
 import Image from "next/image";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -19,6 +24,8 @@ const toneClass: Record<SceneSection["tone"], string> = {
 export function ProductSection({ section, products }: { section: SceneSection; products: ResolvedProduct[] }) {
   if (!products.length) return null;
   const image = siteImage(section.image);
+  const category = getCategories().find(c => c.id === section.linkCategory);
+  const outbound = getSiteMode() === "sale" && category ? getCategoryOutbound(category) : null;
   const pad = section.size === "lg" ? "pb-12" : "pb-10";
   return (
     <section aria-labelledby={`sec-${section.id}`} className={toneClass[section.tone] ?? "bg-paper"}>
@@ -37,6 +44,13 @@ export function ProductSection({ section, products }: { section: SceneSection; p
         ) : null}
         <div className="mx-auto max-w-5xl px-4 py-6 sm:py-8 [&>div]:mb-0">
           <SectionHeading id={`sec-${section.id}`} title={section.title} lead={section.lead} size={section.size} />
+          {outbound ? (
+            <a href={outbound.url} target={siteConfig.amazonOpensInNewTab ? "_blank" : undefined} rel="sponsored nofollow noopener"
+              data-track="amazon_click" data-track-params={JSON.stringify({ section: section.id, category: category?.id, link_type: "scene_sale_page", page_position: `${section.id}:heading` })}
+              className="mt-3 inline-flex min-h-11 max-w-full items-center gap-2 text-[13px] font-bold text-accent underline underline-offset-4">
+              {blackFridayLayout.sectionCta}<Icon name="external" className="h-4 w-4 shrink-0" />
+            </a>
+          ) : null}
         </div>
       </div>
       <div className={`mx-auto max-w-5xl px-4 pt-5 ${pad}`}>
