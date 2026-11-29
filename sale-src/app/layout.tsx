@@ -12,6 +12,7 @@ import { absoluteUrl, assetPath, getActiveCampaignId, getHeroCopy, getOgImage, g
 
 const mode = getSiteMode();
 const hero = getHeroCopy(mode);
+const blackFridayTheme = mode === "sale" && saleConfig.campaignId === "black_friday_2026";
 const defaultTitle =
   mode === "sale"
     ? `買いたかったもの、忘れてない？｜${saleConfig.saleShortName}の${siteConfig.siteName}`
@@ -41,12 +42,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f9f8f6",
+  themeColor: blackFridayTheme ? "#121416" : "#f9f8f6",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja">
+    <html lang="ja" data-theme={blackFridayTheme ? "black-friday" : undefined}>
       <body className="min-h-dvh">
         <a
           href="#main"

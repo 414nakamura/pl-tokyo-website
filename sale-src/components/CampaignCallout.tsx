@@ -21,7 +21,7 @@ export function CampaignCallout() {
         <a href={href} target={newTab ? "_blank" : undefined} rel="sponsored nofollow noopener"
           data-track="amazon_click"
           data-track-params={JSON.stringify({ link_type: "campaign_callout", section: "campaign_callout", page_position: "campaign_callout:cta" })}
-          className="mt-4 inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full bg-cta px-5 py-3 text-center text-[14px] font-bold text-white transition hover:bg-cta-strong sm:mt-0 sm:shrink-0">
+          className="mt-4 inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full bg-cta px-5 py-3 text-center text-[14px] font-bold text-cta-ink transition hover:bg-cta-strong sm:mt-0 sm:shrink-0">
           {saleConfig.amazonCTA}<Icon name="external" className="h-4 w-4 shrink-0" />
           {newTab ? <span className="sr-only">（新しいタブで開きます）</span> : null}
         </a>

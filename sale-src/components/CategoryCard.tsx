@@ -37,7 +37,7 @@ export function CategoryCardBody({
           </span>
         )}
         {selected ? (
-          <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-cta text-white" aria-hidden="true">
+          <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-cta text-cta-ink" aria-hidden="true">
             <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />
           </span>
         ) : null}

@@ -15,6 +15,7 @@
   --color-accent: #1767d8;     /* アクセント（Heroバナーの青） */
   --color-accent-soft: #e5effc;
   --color-cta: #1767d8;        /* ボタン（白文字とのコントラスト 5.3:1） */
+  --color-cta-ink: #ffffff;
   --color-cta-strong: #0b57c7; /* ボタン押下時 */
 
   /* フォントは LINE Seed JP に統一（見出し・本文・数字・英字すべて）。日本語は使う文字だけ分割して読み込まれる */
@@ -23,6 +24,24 @@
 
   --shadow-card: 0 1px 0 rgb(28 28 30 / 0.04);
   --radius-card: 14px;
+}
+
+/* Black Friday campaign: dark surfaces, warm orange actions, readable light text. */
+html[data-theme="black-friday"] {
+  color-scheme: dark;
+  --color-paper: #121416;
+  --color-paper-warm: #191c22;
+  --color-paper-tint: #1d2026;
+  --color-card: #22262c;
+  --color-ink: #f8f8f7;
+  --color-ink-soft: #e0e1e4;
+  --color-muted: #babdc4;
+  --color-line: #454950;
+  --color-accent: #ffb347;
+  --color-accent-soft: #35291c;
+  --color-cta: #ffad33;
+  --color-cta-strong: #ffc266;
+  --color-cta-ink: #17191d;
 }
 
 :root {
