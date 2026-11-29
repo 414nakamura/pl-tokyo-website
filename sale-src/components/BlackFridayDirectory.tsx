@@ -12,7 +12,7 @@ export function BlackFridayDirectory({ categories }: { categories: Category[] })
   const ordered = copy.categoryOrder.flatMap(id => categories.filter(c => c.id === id));
   const linkProps = { target: siteConfig.amazonOpensInNewTab ? "_blank" : undefined, rel: "sponsored nofollow noopener" };
   return (
-    <section aria-labelledby="bf-directory-title" className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
+    <section id="categories" aria-labelledby="bf-directory-title" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-8 sm:py-10">
       <SectionHeading id="bf-directory-title" title={copy.heading} lead={copy.lead} kicker={saleConfig.deadlineLabel} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         {ordered.map(category => {
