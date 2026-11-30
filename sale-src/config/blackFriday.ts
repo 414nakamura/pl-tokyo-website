@@ -1,5 +1,7 @@
 /** ブラックフライデーの売り場構成。文言と並び順はここで管理する。 */
 export const blackFridayLayout = {
+  headerTitle: "ブラックフライデー買い忘れチェック",
+  headerLines: ["ブラックフライデー", "買い忘れチェック"],
   heading: "ジャンル別ブラックフライデー会場",
   lead: "買う予定だったものからチェック。ジャンル名やボタンから、Amazonのブラックフライデー会場へ進めます。",
   categoryOrder: ["daily", "food", "baby", "beauty", "pet", "electronics", "pc", "kitchen", "fashion", "emergency"],

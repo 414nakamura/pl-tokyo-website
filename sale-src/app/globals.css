@@ -39,10 +39,10 @@ html[data-theme="black-friday"] {
   --color-line: #dedede;
   --color-accent: #a83600;
   --color-accent-soft: #fff0e5;
-  --color-cta: #F95C00;
+  --color-cta: #FF8000;
   --color-cta-strong: #ed5600;
   --color-cta-ink: #241000;
-  --color-campaign: #F95C00;
+  --color-campaign: #FF8000;
   --color-hero-ink: #351400;
 }
 
@@ -53,7 +53,7 @@ html[data-theme="black-friday"] .campaign-hero > img {
   opacity: 0;
 }
 html[data-theme="black-friday"] .campaign-hero h1 {
-  color: var(--color-card);
+  color: var(--color-hero-ink);
 }
 html[data-theme="black-friday"] .hero-kicker,
 html[data-theme="black-friday"] .hero-description,

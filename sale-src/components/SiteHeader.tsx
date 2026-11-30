@@ -1,3 +1,5 @@
+import { blackFridayLayout } from "@/config/blackFriday";
+import { getActiveCampaignId } from "@/lib/site";
 import { GenreLink } from "@/components/GenreLink";
 import { MobileMenu } from "@/components/MobileMenu";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -12,13 +14,15 @@ import { getGlobalNavItems } from "@/lib/nav";
  */
 export function SiteHeader() {
   const items = getGlobalNavItems();
+  const blackFriday = getActiveCampaignId() === "black_friday_2026";
+  const headerTitle = blackFriday ? blackFridayLayout.headerTitle : siteConfig.siteName;
   const newTab = siteConfig.amazonOpensInNewTab;
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="mx-auto flex h-13 max-w-5xl items-center justify-between px-4">
-        <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 whitespace-nowrap" aria-label={`${siteConfig.siteName} トップ`}>
-          <span className="text-[17px] font-bold tracking-wide">{siteConfig.siteName}</span>
-          <span className="hidden text-[12px] text-muted min-[440px]:inline">{siteConfig.siteTagline}</span>
+        <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 whitespace-nowrap" aria-label={`${headerTitle} トップ`}>
+          <span className="text-[14px] font-bold leading-snug tracking-wide sm:text-[17px]">{blackFriday ? blackFridayLayout.headerLines.map(line => <span key={line} className="block sm:inline">{line}</span>) : siteConfig.siteName}</span>
+          <span className="hidden text-[12px] text-muted lg:inline">{siteConfig.siteTagline}</span>
         </Link>
         <div className="flex shrink-0 items-center whitespace-nowrap">
           <Link
