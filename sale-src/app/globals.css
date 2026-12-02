@@ -50,7 +50,8 @@ html[data-theme="black-friday"] .campaign-hero {
   background: var(--color-campaign);
 }
 html[data-theme="black-friday"] .campaign-hero > img {
-  opacity: 0;
+  opacity: 0.22;
+  mask-image: linear-gradient(130deg, transparent 0%, black 65%);
 }
 html[data-theme="black-friday"] .campaign-hero h1 {
   color: var(--color-hero-ink);
