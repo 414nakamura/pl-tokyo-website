@@ -33,6 +33,7 @@ export function Hero({ mode, copy, image, imageAlt, banner, bannerAlt = "", genr
         ) : null}
         <div className={`mx-auto max-w-7xl ${photo ? "sm:grid sm:grid-cols-2" : ""}`}>
           <div className="flex flex-col justify-center px-5 pb-6 pt-8 sm:px-8 sm:py-12 lg:px-12">
+            <div className="relative flex w-full flex-col">
             <p className="hero-kicker text-[12px] font-bold text-accent">
               {mode === "sale" ? `${saleConfig.saleName}の買い物ガイド` : "いつもの買い物チェックに"}
             </p>
@@ -45,11 +46,12 @@ export function Hero({ mode, copy, image, imageAlt, banner, bannerAlt = "", genr
               <a href={outbound} rel="sponsored nofollow noopener" target={newTab ? "_blank" : undefined}
                 data-track="amazon_click"
                 data-track-params={JSON.stringify({ link_type: "hero_primary", section: "hero", page_position: "hero:primary" })}
-                className="hero-primary mt-5 inline-flex min-h-13 max-w-full items-center justify-center gap-2 self-start rounded-full bg-cta px-5 py-3 text-center text-[14px] font-bold text-cta-ink transition hover:bg-cta-strong active:scale-[0.98]">
+                className="hero-primary after:absolute after:inset-0 after:content-[''] mt-5 inline-flex min-h-13 max-w-full items-center justify-center gap-2 self-start rounded-full bg-cta px-5 py-3 text-center text-[14px] font-bold text-cta-ink transition hover:bg-cta-strong">
                 {saleConfig.amazonCTA}<Icon name="external" className="h-4 w-4 shrink-0" />
                 {newTab ? <span className="sr-only">（新しいタブで開きます）</span> : null}
               </a>
             ) : null}
+            </div>
             <a href="#today" data-track="hero_cta_click"
               data-track-params={JSON.stringify({ cta_text: copy.cta, page_position: "hero:cta" })}
               className={`mt-3 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full px-5 text-[14px] font-bold transition active:scale-[0.98] ${outbound ? "border border-line bg-card/85 text-accent hover:bg-accent-soft" : "bg-cta text-cta-ink hover:bg-cta-strong"}`}>
